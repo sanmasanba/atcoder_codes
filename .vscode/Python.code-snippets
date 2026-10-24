@@ -1751,4 +1751,28 @@
 				"\treturn res",
 		]
 	},
+	"偏角ソート": {
+		"prefix": "polar_angle_sort",
+		"body": [
+			"def get_quadrant(x, y):",
+				"\tif y > 0 or (y == 0 and x > 0):",
+					"\t\treturn 0",
+				"\treturn 1",
+			"",
+			"def compare(A, B):",
+				"\tax, ay = A",
+				"\tbx, by = B",
+				"\tqa, qb = get_quadrant(ax, ay), get_quadrant(bx, by)",
+				"\tif qa != qb:",
+					"\t\treturn qa - qb",
+				"\t",
+				"\tz = ay * bx - ax * by",
+				"\tif z > 0:",
+					"\t\treturn 1",
+				"\telif z < 0:",
+					"\t\treturn -1",
+				"\telse:",
+					"\t\treturn 0",
+		]
+	},
 }
