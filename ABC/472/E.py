@@ -28,50 +28,39 @@ def solve():
         G[a].append(b)
         G[b].append(a)
 
-    # DFS
-    seen = set()
-    last = [-1] * N
-    stc = []
-    def dfs(cur, d):
-        seen.add(cur)
-        stc.append(cur)
-        last[cur] = d
-        for nxt in G[cur]:
-            # 到達済みで
-            if nxt in seen:
-                # 距離が2以上で偶数なら終わり
-                # 元のノードに戻るので-1されてる
-                dist = d+1 - last[nxt]
-                if 3 <= dist and dist%2 == 1:
-                    stc.append(nxt)
-                    return True
-                # そうでないなら単に戻る
-                else:
-                    continue
-            if dfs(nxt, d+1):
-                return True
-        seen.discard(cur)
-        stc.pop()
-        last[cur] = -1
-        return False
-    
-    dfs(0, 0)
-    if not stc:
-        print(-1)
-        return
-    else:
+    dist = [-1] * N
+    prev = [-1] * N
+    dist[0] = 0
+
+    def output(cur, t):
         res = []
-        seen = set()
-        for a in stc[::-1]:
-            a += 1
-            if a in seen:
-                print(len(res))
-                print(*res)
-                return
-            seen.add(a)
-            res.append(a)
-    print(len(res))
-    print(*res)
+        while cur != -1:
+            res.append(cur+1)
+            if cur == t:
+                return res
+            cur = prev[cur]
+        return res
+
+    seen = set()
+    def dfs(cur):
+        seen.add(cur)
+        for nxt in G[cur]:
+            if dist[nxt] == -1:
+                dist[nxt] = (dist[cur] + 1) % 2
+                prev[nxt] = cur
+                if (res := dfs(nxt)):
+                    return res
+            elif dist[cur] == dist[nxt]:
+                return output(cur, nxt)
+        seen.discard(cur)
+        return []
+
+    res = dfs(0)
+    if res:
+        print(len(res))
+        print(*res)
+    else:
+        print(-1)
 
 # main
 def main():
