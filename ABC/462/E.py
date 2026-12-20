@@ -20,36 +20,25 @@ T = TypeVar('T')
 MOD998 = 998244353
 MOD1e7 = 1000000007
 
-def f(m, co, A, B, x, y):
-    res = 2*(A*m + B*(co - m))
-    t = abs(x - y)
-    if x > y:
-        res += A*(t//2) + B*(t - t//2)
-    else:
-        res += B*(t//2) + A*(t - t//2)
-    return res
 
 def solve():
     A, B, X, Y = map(int, input().split())
-    x, y = abs(X), abs(Y)
-    if A == B:
-        print(A*x + B*y)
-        return
-    
-    co = min(x, y)
-    l = 0
-    r = co
-    while r-l > 100:
-        m1 = (2*l+r)//3
-        m2 = (l+2*r)//3
-        c1 = f(m1, co, A, B, x, y)
-        c2 = f(m2, co, A, B, x, y)
-        if c1 > c2: l = m1
-        else: r = c2
-    res = INF
-    for i in range(l, r+1):
-        res = min(res, f(i, co, A, B, x, y))
+    # i) (min(X, Y), min(X, Y))までは最小コストで移動できる
+    # ii) そこからゴールまで詰める方法は固定
+    # -> i) + ii) で答え
+    X, Y = abs(X), abs(Y)
+    mi = min(X, Y)
+    res = min(2*mi*A, 2*mi*B)
+
+    # iii) 移動回数は偶数 -> k=1とみなせる
+    X -= mi
+    Y -= mi
+    if X > 0:
+        res += min(A, 3*B)*(X - X//2) + min(3*A, B)*(X//2)
+    else:
+        res += min(A, 3*B)*(Y//2) + min(3*A, B)*(Y - Y//2)
     print(res)
+
 
 # main
 def main():
